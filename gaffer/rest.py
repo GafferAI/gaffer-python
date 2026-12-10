@@ -85,6 +85,9 @@ class RESTClientObject:
 
         if configuration.retries is not None:
             pool_args['retries'] = configuration.retries
+        else:
+            # urllib3's default retry sleeps out Retry-After on 429/503; raise those like the async client.
+            pool_args['retries'] = urllib3.Retry(3, respect_retry_after_header=False)
 
         if configuration.tls_server_name:
             pool_args['server_hostname'] = configuration.tls_server_name
