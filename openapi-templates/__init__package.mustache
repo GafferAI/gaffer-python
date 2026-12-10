@@ -9,7 +9,10 @@ __version__ = "{{packageVersion}}"
 
 # Define package exports
 __all__ = [
+{{^async}}
     "Gaffer",
+    "AsyncGaffer",
+{{/async}}
     {{#apiInfo}}{{#apis}}"{{classname}}",
     {{/apis}}{{/apiInfo}}"ApiResponse",
     "ApiClient",
@@ -27,7 +30,9 @@ __all__ = [
 
 {{^lazyImports}}
 {{>exports_package}}
-from {{packageName}}.client import Gaffer as Gaffer
+{{^async}}
+from {{packageName}}.client import AsyncGaffer as AsyncGaffer, Gaffer as Gaffer
+{{/async}}
 {{/lazyImports}}
 {{#lazyImports}}if __import__("typing").TYPE_CHECKING:
     {{>exports_package}}

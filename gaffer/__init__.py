@@ -19,6 +19,7 @@ __version__ = "1.0.0"
 # Define package exports
 __all__ = [
     "Gaffer",
+    "AsyncGaffer",
     "CompetitionsApi",
     "HealthApi",
     "PlayersApi",
@@ -97,4 +98,4 @@ from gaffer.models.trait_definition import TraitDefinition as TraitDefinition
 from gaffer.models.trait_difference import TraitDifference as TraitDifference
 from gaffer.models.trait_scope import TraitScope as TraitScope
 
-from gaffer.client import Gaffer as Gaffer
+from gaffer.client import AsyncGaffer as AsyncGaffer, Gaffer as Gaffer
