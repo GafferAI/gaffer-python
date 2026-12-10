@@ -1,0 +1,10 @@
+.github/**
+.gitlab-ci.yml
+.travis.yml
+git_push.sh
+requirements.txt
+setup.cfg
+setup.py
+test/**
+test-requirements.txt
+tox.ini
