@@ -61,4 +61,3 @@ gaffer/models/trait_difference.py
 gaffer/models/trait_scope.py
 gaffer/py.typed
 gaffer/rest.py
-pyproject.toml

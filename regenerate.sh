@@ -12,4 +12,4 @@ docker run --rm -u "$(id -u):$(id -g)" \
   -v "$PWD:/sdk" -v "$spec:/openapi.yaml:ro" \
   openapitools/openapi-generator-cli:v7.17.0 generate \
   -i /openapi.yaml -g python -o /sdk -t /sdk/openapi-templates \
-  --additional-properties="packageName=gaffer,projectName=gaffer,packageVersion=$version"
+  --additional-properties="packageName=gaffer,projectName=gaffer,packageVersion=$version,httpUserAgent=gaffer-python/$version"
