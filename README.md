@@ -50,6 +50,38 @@ Point the client at the sandbox with `base_url`, or set `GAFFER_BASE_URL`:
 client = Gaffer(base_url="https://sandbox.gaffer.team")
 ```
 
+## Async usage
+
+Use `AsyncGaffer` and `await` each call. It takes the same arguments as `Gaffer`, has the same
+methods, and returns the same models and exceptions:
+
+```python
+import asyncio
+
+from gaffer import AsyncGaffer
+
+
+async def main() -> None:
+    async with AsyncGaffer() as client:
+        players = await client.players.search_players(name="ngolo")
+        print(players.data[0].name)
+
+
+asyncio.run(main())
+```
+
+`async with` closes the client's connections when the block ends. If you keep a client around
+instead, call `await client.close()` when you are done with it.
+
+Requests on one client can run concurrently:
+
+```python
+async with AsyncGaffer() as client:
+    profiles = await asyncio.gather(
+        *(client.style.get_player_style(player_id) for player_id in [101, 102, 103])
+    )
+```
+
 ## Endpoints
 
 | Method | Endpoint |
