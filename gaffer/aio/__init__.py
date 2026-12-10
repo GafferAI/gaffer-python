@@ -31,6 +31,13 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "BadRequestException",
+    "UnauthorizedException",
+    "ForbiddenException",
+    "NotFoundException",
+    "ConflictException",
+    "UnprocessableEntityException",
+    "ServiceException",
     "Club",
     "Competition",
     "CompetitionList",
@@ -96,3 +103,10 @@ from gaffer.models.trait_definition import TraitDefinition as TraitDefinition
 from gaffer.models.trait_difference import TraitDifference as TraitDifference
 from gaffer.models.trait_scope import TraitScope as TraitScope
 
+from gaffer.exceptions import BadRequestException as BadRequestException
+from gaffer.exceptions import UnauthorizedException as UnauthorizedException
+from gaffer.exceptions import ForbiddenException as ForbiddenException
+from gaffer.exceptions import NotFoundException as NotFoundException
+from gaffer.exceptions import ConflictException as ConflictException
+from gaffer.exceptions import UnprocessableEntityException as UnprocessableEntityException
+from gaffer.exceptions import ServiceException as ServiceException
