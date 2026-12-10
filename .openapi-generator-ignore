@@ -9,3 +9,4 @@ test/**
 test-requirements.txt
 tox.ini
 pyproject.toml
+README.md
