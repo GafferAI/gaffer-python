@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-version="${1:?usage: ./regenerate.sh <api-version> [spec-file]}"
+# usage: ./regenerate.sh [api-version] [spec-file]; without an api-version it uses the one in openapi-version.
 spec="${2:+$(realpath "$2")}"
 cd "$(dirname "$0")"
+api_version="${1:-$(cat openapi-version)}"
+echo "$api_version" > openapi-version
+sdk_version="$(sed -n 's/^version = "\(.*\)"$/\1/p' pyproject.toml)"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 if [ -z "$spec" ]; then
   spec="$tmp/openapi.yaml"
-  curl -fsSL "https://docs.gaffer.team/api/$version/openapi.yaml" -o "$spec"
+  curl -fsSL "https://docs.gaffer.team/api/$api_version/openapi.yaml" -o "$spec"
 fi
 
 # The generator never deletes, so models dropped from the spec would linger.
@@ -21,7 +24,7 @@ generate() {
     -v "$PWD/openapi-templates:/templates:ro" -v "$out:/out" -v "$spec:/openapi.yaml:ro" \
     openapitools/openapi-generator-cli:v7.17.0 generate \
     -i /openapi.yaml -g python -o /out -t /templates "$@" \
-    --additional-properties="packageName=$package,projectName=gaffer,packageVersion=$version,httpUserAgent=gaffer-python/$version"
+    --additional-properties="packageName=$package,projectName=gaffer,packageVersion=$sdk_version,httpUserAgent=gaffer-python/$sdk_version"
 }
 
 generate "$PWD" gaffer

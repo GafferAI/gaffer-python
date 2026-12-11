@@ -1,6 +1,6 @@
 [project]
 name = "gaffer"
-dynamic = ["version"]
+version = "1.0.0"
 description = "Python SDK for the Gaffer API"
 readme = "README.md"
 license = "MIT"
@@ -33,6 +33,3 @@ include = ["gaffer*"]
 
 [tool.setuptools.package-data]
 gaffer = ["py.typed"]
-
-[tool.setuptools.dynamic]
-version = { attr = "gaffer.__version__" }

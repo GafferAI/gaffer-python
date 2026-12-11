@@ -7,8 +7,7 @@ cd "$(dirname "$0")/.."
 mkdir -p /tmp/gaffer-check
 export MYPY_CACHE_DIR=/tmp/gaffer-check/mypy
 
-version="$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' gaffer/__init__.py)"
-./regenerate.sh "$version" > /tmp/gaffer-check/regenerate.log 2>&1 || { tail -50 /tmp/gaffer-check/regenerate.log; exit 1; }
+./regenerate.sh > /tmp/gaffer-check/regenerate.log 2>&1 || { tail -50 /tmp/gaffer-check/regenerate.log; exit 1; }
 
 uvx ruff check --no-cache gaffer/client.py
 uvx ruff format --check --no-cache gaffer/client.py
