@@ -12,12 +12,12 @@ pip install git+https://github.com/GafferAI/gaffer-python.git
 Pin a release so upgrades happen when you choose:
 
 ```sh
-pip install git+https://github.com/GafferAI/gaffer-python.git@v1.0.0
+pip install git+https://github.com/GafferAI/gaffer-python.git@v1.0.1
 ```
 
 In a `requirements.txt` or `pyproject.toml` dependency list, the same pin reads
-`gaffer @ git+https://github.com/GafferAI/gaffer-python.git@v1.0.0`. With uv, use
-`uv add git+https://github.com/GafferAI/gaffer-python.git --tag v1.0.0`.
+`gaffer @ git+https://github.com/GafferAI/gaffer-python.git@v1.0.1`. With uv, use
+`uv add git+https://github.com/GafferAI/gaffer-python.git --tag v1.0.1`.
 
 ## Usage
 
