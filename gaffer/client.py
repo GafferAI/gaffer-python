@@ -20,7 +20,10 @@ def _resolve(api_key: str | None, base_url: str | None) -> tuple[str, str | None
         raise ApiValueError(
             "Pass api_key= or set the GAFFER_API_KEY environment variable."
         )
-    return api_key, base_url or os.environ.get("GAFFER_BASE_URL")
+    base_url = base_url or os.environ.get("GAFFER_BASE_URL")
+    if base_url:
+        base_url = base_url.rstrip("/")
+    return api_key, base_url
 
 
 class Gaffer:
