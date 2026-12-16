@@ -42,6 +42,8 @@ know. `client.style.list_style_traits()` returns the current set.
 You can also pass the key directly with `Gaffer(api_key="...")`. Keep it out of source control;
 an environment variable or a secrets manager is the safer place for it.
 
+The client calls `https://api.gaffer.team`. To use another host, pass `base_url` or set `GAFFER_BASE_URL`.
+
 ## Async usage
 
 Use `AsyncGaffer` and `await` each call. It takes the same arguments as `Gaffer`, has the same
