@@ -42,14 +42,6 @@ know. `client.style.list_style_traits()` returns the current set.
 You can also pass the key directly with `Gaffer(api_key="...")`. Keep it out of source control;
 an environment variable or a secrets manager is the safer place for it.
 
-### Sandbox
-
-Point the client at the sandbox with `base_url`, or set `GAFFER_BASE_URL`:
-
-```python
-client = Gaffer(base_url="https://sandbox.gaffer.team")
-```
-
 ## Async usage
 
 Use `AsyncGaffer` and `await` each call. It takes the same arguments as `Gaffer`, has the same
@@ -92,6 +84,7 @@ async with AsyncGaffer() as client:
 | `client.style.get_similar_style_players(id, limit, min_evidence)` | `GET /v1/players/{id}/style/similar` |
 | `client.style.compare_player_style(id, other_id)` | `GET /v1/players/{id}/style/compare/{other_id}` |
 | `client.style.list_style_traits()` | `GET /v1/style/traits` |
+| `client.style.search_style_players(trait, player_id, limit, min_evidence)` | `GET /v1/style/players` |
 | `client.competitions.list_competitions(coverage, limit, offset)` | `GET /v1/competitions` |
 | `client.health.get_health()` | `GET /health` |
 
@@ -126,8 +119,8 @@ player = client.players.get_player(5001, id_source=ExternalSource.TRANSFERMARKT)
 
 ### Seasons and clubs
 
-Style profiles cover all of a player's matches by default. Narrow them to one or more seasons, or
-to one club:
+By default a style profile covers the player's last finished season and the season in progress.
+Choose other seasons with `season`, or narrow it to one club with `club_id`:
 
 ```python
 style = client.style.get_player_style(101, season=["2023/24", "2024/25"])
