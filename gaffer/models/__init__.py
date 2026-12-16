@@ -34,5 +34,7 @@ from gaffer.models.trait_catalog import TraitCatalog
 from gaffer.models.trait_comparison import TraitComparison
 from gaffer.models.trait_definition import TraitDefinition
 from gaffer.models.trait_difference import TraitDifference
+from gaffer.models.trait_player import TraitPlayer
 from gaffer.models.trait_scope import TraitScope
+from gaffer.models.trait_search import TraitSearch
 

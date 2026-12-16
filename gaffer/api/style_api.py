@@ -24,6 +24,7 @@ from gaffer.models.player_traits import PlayerTraits
 from gaffer.models.similar_players import SimilarPlayers
 from gaffer.models.trait_catalog import TraitCatalog
 from gaffer.models.trait_comparison import TraitComparison
+from gaffer.models.trait_search import TraitSearch
 
 from gaffer.api_client import ApiClient, RequestSerialized
 from gaffer.api_response import ApiResponse
@@ -380,7 +381,7 @@ class StyleApi:
     ) -> PlayerTraits:
         """Get a player's style traits
 
-        Traits over the matches selected by `season` and `club_id`; without filters, over the player's whole career. Each match counts in proportion to its open-play minutes. Filters combine: every season listed, at the club when one is given. Each filter must match: a season or club with no matches for the player returns 404 `no-data`, even when the other filters match. Only matches in competitions your license covers are used, and `scope` lists what went in. Returns 403 when the player has data in the selected scope but none of it is covered.
+        Traits over the matches selected by `season` and `club_id`. Without `season`, over the player's last finished season and the season in progress: the latest season with matches in a covered competition whose season has ended, plus the matches of seasons that have not ended. Each match counts in proportion to its open-play minutes. Filters combine: every season listed, at the club when one is given. Each filter must match: a season or club with no matches for the player returns 404 `no-data`, even when the other filters match. Only matches in competitions your license covers are used, and `scope` lists what went in. Returns 403 when the player has data in the selected scope but none of it is covered.
 
         :param id: (required)
         :type id: int
@@ -466,7 +467,7 @@ class StyleApi:
     ) -> ApiResponse[PlayerTraits]:
         """Get a player's style traits
 
-        Traits over the matches selected by `season` and `club_id`; without filters, over the player's whole career. Each match counts in proportion to its open-play minutes. Filters combine: every season listed, at the club when one is given. Each filter must match: a season or club with no matches for the player returns 404 `no-data`, even when the other filters match. Only matches in competitions your license covers are used, and `scope` lists what went in. Returns 403 when the player has data in the selected scope but none of it is covered.
+        Traits over the matches selected by `season` and `club_id`. Without `season`, over the player's last finished season and the season in progress: the latest season with matches in a covered competition whose season has ended, plus the matches of seasons that have not ended. Each match counts in proportion to its open-play minutes. Filters combine: every season listed, at the club when one is given. Each filter must match: a season or club with no matches for the player returns 404 `no-data`, even when the other filters match. Only matches in competitions your license covers are used, and `scope` lists what went in. Returns 403 when the player has data in the selected scope but none of it is covered.
 
         :param id: (required)
         :type id: int
@@ -552,7 +553,7 @@ class StyleApi:
     ) -> RESTResponseType:
         """Get a player's style traits
 
-        Traits over the matches selected by `season` and `club_id`; without filters, over the player's whole career. Each match counts in proportion to its open-play minutes. Filters combine: every season listed, at the club when one is given. Each filter must match: a season or club with no matches for the player returns 404 `no-data`, even when the other filters match. Only matches in competitions your license covers are used, and `scope` lists what went in. Returns 403 when the player has data in the selected scope but none of it is covered.
+        Traits over the matches selected by `season` and `club_id`. Without `season`, over the player's last finished season and the season in progress: the latest season with matches in a covered competition whose season has ended, plus the matches of seasons that have not ended. Each match counts in proportion to its open-play minutes. Filters combine: every season listed, at the club when one is given. Each filter must match: a season or club with no matches for the player returns 404 `no-data`, even when the other filters match. Only matches in competitions your license covers are used, and `scope` lists what went in. Returns 403 when the player has data in the selected scope but none of it is covered.
 
         :param id: (required)
         :type id: int
@@ -698,8 +699,8 @@ class StyleApi:
         self,
         id: Annotated[int, Field(strict=True, ge=1)],
         id_source: Annotated[Optional[ExternalSource], Field(description="Read the player ids in the path as ids at this provider instead of ours. Returns 404 when we have no link for an id.")] = None,
-        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="Number of players to return. Values outside 1–50 return 400.")] = None,
-        min_evidence: Annotated[Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]], Field(description="Only return players whose `evidence` is at least this value, compared against the rounded value in the response. Applies to the returned players, not to the player in the path. Values outside 0–1 return 400.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="The number of players to give. A value that is not in the range 1 to 50 gives 400.")] = None,
+        min_evidence: Annotated[Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]], Field(description="Gives only the players whose `evidence` is at least this value. The comparison uses the rounded value in the response. It does not apply to the player in the path or in `player_id`. A value that is not in the range 0 to 1 gives 400.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -721,9 +722,9 @@ class StyleApi:
         :type id: int
         :param id_source: Read the player ids in the path as ids at this provider instead of ours. Returns 404 when we have no link for an id.
         :type id_source: ExternalSource
-        :param limit: Number of players to return. Values outside 1–50 return 400.
+        :param limit: The number of players to give. A value that is not in the range 1 to 50 gives 400.
         :type limit: int
-        :param min_evidence: Only return players whose `evidence` is at least this value, compared against the rounded value in the response. Applies to the returned players, not to the player in the path. Values outside 0–1 return 400.
+        :param min_evidence: Gives only the players whose `evidence` is at least this value. The comparison uses the rounded value in the response. It does not apply to the player in the path or in `player_id`. A value that is not in the range 0 to 1 gives 400.
         :type min_evidence: float
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -784,8 +785,8 @@ class StyleApi:
         self,
         id: Annotated[int, Field(strict=True, ge=1)],
         id_source: Annotated[Optional[ExternalSource], Field(description="Read the player ids in the path as ids at this provider instead of ours. Returns 404 when we have no link for an id.")] = None,
-        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="Number of players to return. Values outside 1–50 return 400.")] = None,
-        min_evidence: Annotated[Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]], Field(description="Only return players whose `evidence` is at least this value, compared against the rounded value in the response. Applies to the returned players, not to the player in the path. Values outside 0–1 return 400.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="The number of players to give. A value that is not in the range 1 to 50 gives 400.")] = None,
+        min_evidence: Annotated[Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]], Field(description="Gives only the players whose `evidence` is at least this value. The comparison uses the rounded value in the response. It does not apply to the player in the path or in `player_id`. A value that is not in the range 0 to 1 gives 400.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -807,9 +808,9 @@ class StyleApi:
         :type id: int
         :param id_source: Read the player ids in the path as ids at this provider instead of ours. Returns 404 when we have no link for an id.
         :type id_source: ExternalSource
-        :param limit: Number of players to return. Values outside 1–50 return 400.
+        :param limit: The number of players to give. A value that is not in the range 1 to 50 gives 400.
         :type limit: int
-        :param min_evidence: Only return players whose `evidence` is at least this value, compared against the rounded value in the response. Applies to the returned players, not to the player in the path. Values outside 0–1 return 400.
+        :param min_evidence: Gives only the players whose `evidence` is at least this value. The comparison uses the rounded value in the response. It does not apply to the player in the path or in `player_id`. A value that is not in the range 0 to 1 gives 400.
         :type min_evidence: float
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -870,8 +871,8 @@ class StyleApi:
         self,
         id: Annotated[int, Field(strict=True, ge=1)],
         id_source: Annotated[Optional[ExternalSource], Field(description="Read the player ids in the path as ids at this provider instead of ours. Returns 404 when we have no link for an id.")] = None,
-        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="Number of players to return. Values outside 1–50 return 400.")] = None,
-        min_evidence: Annotated[Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]], Field(description="Only return players whose `evidence` is at least this value, compared against the rounded value in the response. Applies to the returned players, not to the player in the path. Values outside 0–1 return 400.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="The number of players to give. A value that is not in the range 1 to 50 gives 400.")] = None,
+        min_evidence: Annotated[Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]], Field(description="Gives only the players whose `evidence` is at least this value. The comparison uses the rounded value in the response. It does not apply to the player in the path or in `player_id`. A value that is not in the range 0 to 1 gives 400.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -893,9 +894,9 @@ class StyleApi:
         :type id: int
         :param id_source: Read the player ids in the path as ids at this provider instead of ours. Returns 404 when we have no link for an id.
         :type id_source: ExternalSource
-        :param limit: Number of players to return. Values outside 1–50 return 400.
+        :param limit: The number of players to give. A value that is not in the range 1 to 50 gives 400.
         :type limit: int
-        :param min_evidence: Only return players whose `evidence` is at least this value, compared against the rounded value in the response. Applies to the returned players, not to the player in the path. Values outside 0–1 return 400.
+        :param min_evidence: Gives only the players whose `evidence` is at least this value. The comparison uses the rounded value in the response. It does not apply to the player in the path or in `player_id`. A value that is not in the range 0 to 1 gives 400.
         :type min_evidence: float
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1274,6 +1275,360 @@ class StyleApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/v1/style/traits',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def search_style_players(
+        self,
+        trait: Annotated[List[Annotated[str, Field(strict=True)]], Field(min_length=1, max_length=50, description="A trait key from /v1/style/traits, with an optional target from -1 to 1, for example `pressing:-0.5`. Give the parameter one time for each trait. [Search by traits](https://docs.gaffer.team/style#search-by-traits) gives the default targets and the errors.")],
+        player_id: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="The player whose career style profile gives the default targets. That player is not in the results. If the player has no profile, you get the same error as on /v1/players/{id}/style/similar.")] = None,
+        id_source: Annotated[Optional[ExternalSource], Field(description="Read `player_id` as an id at this provider, not as our id. You must also give `player_id`. If we have no link for the id, you get 404.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="The number of players to give. A value that is not in the range 1 to 50 gives 400.")] = None,
+        min_evidence: Annotated[Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]], Field(description="Gives only the players whose `evidence` is at least this value. The comparison uses the rounded value in the response. It does not apply to the player in the path or in `player_id`. A value that is not in the range 0 to 1 gives 400.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> TraitSearch:
+        """Search players by style traits
+
+        Gives the players whose career style profile is nearest to the trait values that you request. The nearest player is first. To find the players that are nearest to one player on some traits, give `player_id`. [Search by traits](https://docs.gaffer.team/style#search-by-traits) tells how the targets and the distance work.  A profile uses only the matches in the competitions that your license covers. Thus, a player who does not have enough covered open-play minutes for a profile is not in the results.
+
+        :param trait: A trait key from /v1/style/traits, with an optional target from -1 to 1, for example `pressing:-0.5`. Give the parameter one time for each trait. [Search by traits](https://docs.gaffer.team/style#search-by-traits) gives the default targets and the errors. (required)
+        :type trait: List[str]
+        :param player_id: The player whose career style profile gives the default targets. That player is not in the results. If the player has no profile, you get the same error as on /v1/players/{id}/style/similar.
+        :type player_id: int
+        :param id_source: Read `player_id` as an id at this provider, not as our id. You must also give `player_id`. If we have no link for the id, you get 404.
+        :type id_source: ExternalSource
+        :param limit: The number of players to give. A value that is not in the range 1 to 50 gives 400.
+        :type limit: int
+        :param min_evidence: Gives only the players whose `evidence` is at least this value. The comparison uses the rounded value in the response. It does not apply to the player in the path or in `player_id`. A value that is not in the range 0 to 1 gives 400.
+        :type min_evidence: float
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._search_style_players_serialize(
+            trait=trait,
+            player_id=player_id,
+            id_source=id_source,
+            limit=limit,
+            min_evidence=min_evidence,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TraitSearch",
+            '400': "Problem",
+            '401': "Problem",
+            '403': "Problem",
+            '404': "Problem",
+            '405': "Problem",
+            '429': "Problem",
+            '500': "Problem",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def search_style_players_with_http_info(
+        self,
+        trait: Annotated[List[Annotated[str, Field(strict=True)]], Field(min_length=1, max_length=50, description="A trait key from /v1/style/traits, with an optional target from -1 to 1, for example `pressing:-0.5`. Give the parameter one time for each trait. [Search by traits](https://docs.gaffer.team/style#search-by-traits) gives the default targets and the errors.")],
+        player_id: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="The player whose career style profile gives the default targets. That player is not in the results. If the player has no profile, you get the same error as on /v1/players/{id}/style/similar.")] = None,
+        id_source: Annotated[Optional[ExternalSource], Field(description="Read `player_id` as an id at this provider, not as our id. You must also give `player_id`. If we have no link for the id, you get 404.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="The number of players to give. A value that is not in the range 1 to 50 gives 400.")] = None,
+        min_evidence: Annotated[Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]], Field(description="Gives only the players whose `evidence` is at least this value. The comparison uses the rounded value in the response. It does not apply to the player in the path or in `player_id`. A value that is not in the range 0 to 1 gives 400.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[TraitSearch]:
+        """Search players by style traits
+
+        Gives the players whose career style profile is nearest to the trait values that you request. The nearest player is first. To find the players that are nearest to one player on some traits, give `player_id`. [Search by traits](https://docs.gaffer.team/style#search-by-traits) tells how the targets and the distance work.  A profile uses only the matches in the competitions that your license covers. Thus, a player who does not have enough covered open-play minutes for a profile is not in the results.
+
+        :param trait: A trait key from /v1/style/traits, with an optional target from -1 to 1, for example `pressing:-0.5`. Give the parameter one time for each trait. [Search by traits](https://docs.gaffer.team/style#search-by-traits) gives the default targets and the errors. (required)
+        :type trait: List[str]
+        :param player_id: The player whose career style profile gives the default targets. That player is not in the results. If the player has no profile, you get the same error as on /v1/players/{id}/style/similar.
+        :type player_id: int
+        :param id_source: Read `player_id` as an id at this provider, not as our id. You must also give `player_id`. If we have no link for the id, you get 404.
+        :type id_source: ExternalSource
+        :param limit: The number of players to give. A value that is not in the range 1 to 50 gives 400.
+        :type limit: int
+        :param min_evidence: Gives only the players whose `evidence` is at least this value. The comparison uses the rounded value in the response. It does not apply to the player in the path or in `player_id`. A value that is not in the range 0 to 1 gives 400.
+        :type min_evidence: float
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._search_style_players_serialize(
+            trait=trait,
+            player_id=player_id,
+            id_source=id_source,
+            limit=limit,
+            min_evidence=min_evidence,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TraitSearch",
+            '400': "Problem",
+            '401': "Problem",
+            '403': "Problem",
+            '404': "Problem",
+            '405': "Problem",
+            '429': "Problem",
+            '500': "Problem",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def search_style_players_without_preload_content(
+        self,
+        trait: Annotated[List[Annotated[str, Field(strict=True)]], Field(min_length=1, max_length=50, description="A trait key from /v1/style/traits, with an optional target from -1 to 1, for example `pressing:-0.5`. Give the parameter one time for each trait. [Search by traits](https://docs.gaffer.team/style#search-by-traits) gives the default targets and the errors.")],
+        player_id: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="The player whose career style profile gives the default targets. That player is not in the results. If the player has no profile, you get the same error as on /v1/players/{id}/style/similar.")] = None,
+        id_source: Annotated[Optional[ExternalSource], Field(description="Read `player_id` as an id at this provider, not as our id. You must also give `player_id`. If we have no link for the id, you get 404.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="The number of players to give. A value that is not in the range 1 to 50 gives 400.")] = None,
+        min_evidence: Annotated[Optional[Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]]], Field(description="Gives only the players whose `evidence` is at least this value. The comparison uses the rounded value in the response. It does not apply to the player in the path or in `player_id`. A value that is not in the range 0 to 1 gives 400.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Search players by style traits
+
+        Gives the players whose career style profile is nearest to the trait values that you request. The nearest player is first. To find the players that are nearest to one player on some traits, give `player_id`. [Search by traits](https://docs.gaffer.team/style#search-by-traits) tells how the targets and the distance work.  A profile uses only the matches in the competitions that your license covers. Thus, a player who does not have enough covered open-play minutes for a profile is not in the results.
+
+        :param trait: A trait key from /v1/style/traits, with an optional target from -1 to 1, for example `pressing:-0.5`. Give the parameter one time for each trait. [Search by traits](https://docs.gaffer.team/style#search-by-traits) gives the default targets and the errors. (required)
+        :type trait: List[str]
+        :param player_id: The player whose career style profile gives the default targets. That player is not in the results. If the player has no profile, you get the same error as on /v1/players/{id}/style/similar.
+        :type player_id: int
+        :param id_source: Read `player_id` as an id at this provider, not as our id. You must also give `player_id`. If we have no link for the id, you get 404.
+        :type id_source: ExternalSource
+        :param limit: The number of players to give. A value that is not in the range 1 to 50 gives 400.
+        :type limit: int
+        :param min_evidence: Gives only the players whose `evidence` is at least this value. The comparison uses the rounded value in the response. It does not apply to the player in the path or in `player_id`. A value that is not in the range 0 to 1 gives 400.
+        :type min_evidence: float
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._search_style_players_serialize(
+            trait=trait,
+            player_id=player_id,
+            id_source=id_source,
+            limit=limit,
+            min_evidence=min_evidence,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TraitSearch",
+            '400': "Problem",
+            '401': "Problem",
+            '403': "Problem",
+            '404': "Problem",
+            '405': "Problem",
+            '429': "Problem",
+            '500': "Problem",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _search_style_players_serialize(
+        self,
+        trait,
+        player_id,
+        id_source,
+        limit,
+        min_evidence,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+            'trait': 'multi',
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if trait is not None:
+            
+            _query_params.append(('trait', trait))
+            
+        if player_id is not None:
+            
+            _query_params.append(('player_id', player_id))
+            
+        if id_source is not None:
+            
+            _query_params.append(('id_source', id_source.value))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        if min_evidence is not None:
+            
+            _query_params.append(('min_evidence', min_evidence))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json', 
+                    'application/problem+json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'apiToken'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v1/style/players',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

@@ -543,10 +543,6 @@ conf = gaffer.aio.Configuration(
             {
                 'url': "https://api.gaffer.team",
                 'description': "Production",
-            },
-            {
-                'url': "https://sandbox.gaffer.team",
-                'description': "Sandbox",
             }
         ]
 
