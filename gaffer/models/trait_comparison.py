@@ -33,8 +33,8 @@ class TraitComparison(BaseModel):
     other_id: StrictInt
     evidence: Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]] = Field(description="How reliable the profile is, based on the open-play minutes behind it. Closer to 1 means more data and a more trustworthy profile. From 0 to 1, rounded to 2 decimals; the same for every trait in the profile.")
     other_evidence: Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]] = Field(description="How reliable the profile is, based on the open-play minutes behind it. Closer to 1 means more data and a more trustworthy profile. From 0 to 1, rounded to 2 decimals; the same for every trait in the profile.")
-    similarity: Union[Annotated[float, Field(le=1, strict=True, ge=-1)], Annotated[int, Field(le=1, strict=True, ge=-1)]] = Field(description="Cosine similarity of the two style profiles, measured from the average player, clamped to -1–1 and rounded to 2 decimals. 1 means both players differ from the average player in the same way, 0 unrelated, -1 opposite.")
-    traits: Dict[str, TraitDifference] = Field(description="Every trait by key, with both values and the trait's part in `similarity`. Traits are added and removed over time, so handle keys you don't know and keys that are missing.")
+    similarity: Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]] = Field(description="How alike the two style profiles are, from 0 to 1, rounded to 2 decimals. The score compares how each player differs from the average player. 1 is identical, 0.5 is a typical pair of players, 0.95 is the same player in two samples, and 0 is opposite.")
+    traits: Dict[str, TraitDifference] = Field(description="Every trait by key, with both values and the trait's share in `similarity`. Traits are added and removed over time, so handle keys you don't know and keys that are missing.")
     __properties: ClassVar[List[str]] = ["player_id", "other_id", "evidence", "other_evidence", "similarity", "traits"]
 
     model_config = ConfigDict(

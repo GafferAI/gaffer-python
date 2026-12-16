@@ -24,7 +24,9 @@ docs/TraitCatalog.md
 docs/TraitComparison.md
 docs/TraitDefinition.md
 docs/TraitDifference.md
+docs/TraitPlayer.md
 docs/TraitScope.md
+docs/TraitSearch.md
 gaffer/__init__.py
 gaffer/api/__init__.py
 gaffer/api/competitions_api.py
@@ -57,6 +59,8 @@ gaffer/models/trait_catalog.py
 gaffer/models/trait_comparison.py
 gaffer/models/trait_definition.py
 gaffer/models/trait_difference.py
+gaffer/models/trait_player.py
 gaffer/models/trait_scope.py
+gaffer/models/trait_search.py
 gaffer/py.typed
 gaffer/rest.py

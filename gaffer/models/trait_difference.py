@@ -31,7 +31,7 @@ class TraitDifference(BaseModel):
     value: Union[Annotated[float, Field(le=1, strict=True, ge=-1)], Annotated[int, Field(le=1, strict=True, ge=-1)]] = Field(description="The first player's value, rounded to 2 decimals.")
     other_value: Union[Annotated[float, Field(le=1, strict=True, ge=-1)], Annotated[int, Field(le=1, strict=True, ge=-1)]] = Field(description="The other player's value, rounded to 2 decimals.")
     difference: Union[Annotated[float, Field(le=2, strict=True, ge=-2)], Annotated[int, Field(le=2, strict=True, ge=-2)]] = Field(description="`value` minus `other_value` as shown, so the numbers add up exactly; positive where the first player scores higher.")
-    contribution: Union[Annotated[float, Field(le=1, strict=True, ge=-1)], Annotated[int, Field(le=1, strict=True, ge=-1)]] = Field(description="This trait's part of `similarity`: positive where both players lean the same way from the average player on it, negative where they lean opposite ways. The parts of all traits add up to `similarity` exactly as shown.")
+    contribution: Union[Annotated[float, Field(le=1, strict=True, ge=-1)], Annotated[int, Field(le=1, strict=True, ge=-1)]] = Field(description="The signed share of this trait in `similarity`. A positive value pulls the two players together: they differ from the average player in the same direction on this trait. A negative value pushes them apart. The absolute values of all traits add up to 1 exactly as shown.")
     __properties: ClassVar[List[str]] = ["value", "other_value", "difference", "contribution"]
 
     model_config = ConfigDict(

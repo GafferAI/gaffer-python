@@ -61,7 +61,9 @@ __all__ = [
     "TraitComparison",
     "TraitDefinition",
     "TraitDifference",
+    "TraitPlayer",
     "TraitScope",
+    "TraitSearch",
 ]
 
 # import apis into sdk package
@@ -103,7 +105,9 @@ from gaffer.models.trait_catalog import TraitCatalog as TraitCatalog
 from gaffer.models.trait_comparison import TraitComparison as TraitComparison
 from gaffer.models.trait_definition import TraitDefinition as TraitDefinition
 from gaffer.models.trait_difference import TraitDifference as TraitDifference
+from gaffer.models.trait_player import TraitPlayer as TraitPlayer
 from gaffer.models.trait_scope import TraitScope as TraitScope
+from gaffer.models.trait_search import TraitSearch as TraitSearch
 
 from gaffer.exceptions import BadRequestException as BadRequestException
 from gaffer.exceptions import UnauthorizedException as UnauthorizedException

@@ -31,7 +31,7 @@ class SimilarPlayer(BaseModel):
     id: StrictInt
     name: StrictStr
     evidence: Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]] = Field(description="How reliable the profile is, based on the open-play minutes behind it. Closer to 1 means more data and a more trustworthy profile. From 0 to 1, rounded to 2 decimals; the same for every trait in the profile.")
-    similarity: Union[Annotated[float, Field(le=1, strict=True, ge=-1)], Annotated[int, Field(le=1, strict=True, ge=-1)]] = Field(description="Cosine similarity of the two style profiles, measured from the average player, clamped to -1–1 and rounded to 2 decimals. 1 means both players differ from the average player in the same way, 0 unrelated, -1 opposite.")
+    similarity: Union[Annotated[float, Field(le=1, strict=True, ge=0)], Annotated[int, Field(le=1, strict=True, ge=0)]] = Field(description="How alike the two style profiles are, from 0 to 1, rounded to 2 decimals. The score compares how each player differs from the average player. 1 is identical, 0.5 is a typical pair of players, 0.95 is the same player in two samples, and 0 is opposite.")
     __properties: ClassVar[List[str]] = ["id", "name", "evidence", "similarity"]
 
     model_config = ConfigDict(
