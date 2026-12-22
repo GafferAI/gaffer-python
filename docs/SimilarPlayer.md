@@ -7,8 +7,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** |  | 
 **name** | **str** |  | 
-**evidence** | **float** | How reliable the profile is, based on the open-play minutes behind it. Closer to 1 means more data and a more trustworthy profile. From 0 to 1, rounded to 2 decimals; the same for every trait in the profile. | 
-**similarity** | **float** | How alike the two style profiles are, from 0 to 1, rounded to 2 decimals. The score compares how each player differs from the average player. 1 is identical, 0.5 is a typical pair of players, 0.95 is the same player in two samples, and 0 is opposite. | 
+**similarity** | **float** | The average of the rounded &#x60;similarity&#x60; of each group used, from 0 to 1, rounded to 2 decimals. Each group counts equally, however many traits it has. Groups with a null &#x60;similarity&#x60; do not count. | 
+**missing** | **List[str]** | The traits that should count but do not, because we have no value for this player or for the player you compare with. The match is based on the other traits. Empty when every trait counts. | 
+**groups** | [**Dict[str, GroupSimilarity]**](GroupSimilarity.md) | The match in each group used, by group. | 
 
 ## Example
 

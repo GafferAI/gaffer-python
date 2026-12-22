@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **player_id** | **int** |  | 
 **scope** | [**TraitScope**](TraitScope.md) |  | 
-**evidence** | **float** | How reliable the profile is, based on the open-play minutes behind it. Closer to 1 means more data and a more trustworthy profile. From 0 to 1, rounded to 2 decimals; the same for every trait in the profile. | 
+**evidence** | **float** | How reliable the player&#39;s traits are, based on the minutes behind them: minutes in view for &#x60;physical&#x60;, open-play minutes for the other groups. Closer to 1 means more data. From 0 to 1, rounded to 2 decimals; the same for every trait in the group. | 
 **traits** | [**Dict[str, Trait]**](Trait.md) | Traits by key, e.g. &#x60;wide_attacker&#x60;. Traits are added and removed over time, so handle keys you don&#39;t know and keys that are missing. | 
 
 ## Example

@@ -6,7 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **player_id** | **int** |  | 
-**evidence** | **float** | How reliable the profile is, based on the open-play minutes behind it. Closer to 1 means more data and a more trustworthy profile. From 0 to 1, rounded to 2 decimals; the same for every trait in the profile. | 
+**selection** | [**Selection**](Selection.md) |  | 
+**groups** | [**Dict[str, SimilarPlayersGroupsValue]**](SimilarPlayersGroupsValue.md) | The player&#39;s own data in each group used, by group. Groups are added over time, so handle keys you don&#39;t know. | 
 **data** | [**List[SimilarPlayer]**](SimilarPlayer.md) |  | 
 
 ## Example

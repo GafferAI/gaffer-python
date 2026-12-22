@@ -95,6 +95,10 @@ class {{classname}}({{#parent}}{{{.}}}{{/parent}}{{^parent}}BaseModel{{/parent}}
 {{/vars}}
 
     model_config = ConfigDict(
+        {{^hasRequired}}
+        # Keeps keys that a newer API added, so sending a model back does not delete them.
+        extra="allow",
+        {{/hasRequired}}
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
@@ -289,6 +293,9 @@ class {{classname}}({{#parent}}{{{.}}}{{/parent}}{{^parent}}BaseModel{{/parent}}
         {{/isAdditionalPropertiesTrue}}
         {{/disallowAdditionalPropertiesIfNotPresent}}
         _obj = cls.model_validate({
+            {{^hasRequired}}
+            **{_key: _value for _key, _value in obj.items() if _key not in cls.__properties},
+            {{/hasRequired}}
             {{#allVars}}
             {{#isContainer}}
             {{#isArray}}
