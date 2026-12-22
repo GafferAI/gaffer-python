@@ -6,6 +6,10 @@ A group of endpoints licensed separately, per competition. New groups are added 
 
 * `STYLE` (value: `'style'`)
 
+* `BEHAVIOUR` (value: `'behaviour'`)
+
+* `PHYSICAL` (value: `'physical'`)
+
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

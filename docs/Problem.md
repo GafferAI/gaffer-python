@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **status** | **int** |  | 
 **detail** | **str** |  | [optional] 
 **instance** | **str** |  | [optional] 
-**invalid_params** | [**List[ProblemInvalidParamsInner]**](ProblemInvalidParamsInner.md) | Present on invalid-parameter errors; one entry per rejected parameter. | [optional] 
+**invalid_params** | [**List[ProblemInvalidParamsInner]**](ProblemInvalidParamsInner.md) | Present on invalid-parameter errors; one entry per rejected parameter or body field, such as &#x60;targets.style.wide_attacker&#x60;. | [optional] 
 
 ## Example
 

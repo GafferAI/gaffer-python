@@ -5,9 +5,14 @@ import os
 from typing_extensions import Self
 
 from gaffer import aio
+from gaffer.api.behaviour_api import BehaviourApi
+from gaffer.api.clubs_api import ClubsApi
 from gaffer.api.competitions_api import CompetitionsApi
 from gaffer.api.health_api import HealthApi
+from gaffer.api.physical_api import PhysicalApi
 from gaffer.api.players_api import PlayersApi
+from gaffer.api.profiles_api import ProfilesApi
+from gaffer.api.similarity_api import SimilarityApi
 from gaffer.api.style_api import StyleApi
 from gaffer.api_client import ApiClient
 from gaffer.configuration import Configuration
@@ -33,8 +38,13 @@ class Gaffer:
         configuration.api_key["apiToken"] = api_key
         self.api_client = ApiClient(configuration)
         self.players = PlayersApi(self.api_client)
-        self.style = StyleApi(self.api_client)
+        self.clubs = ClubsApi(self.api_client)
         self.competitions = CompetitionsApi(self.api_client)
+        self.style = StyleApi(self.api_client)
+        self.behaviour = BehaviourApi(self.api_client)
+        self.physical = PhysicalApi(self.api_client)
+        self.similarity = SimilarityApi(self.api_client)
+        self.profiles = ProfilesApi(self.api_client)
         self.health = HealthApi(self.api_client)
 
 
@@ -45,8 +55,13 @@ class AsyncGaffer:
         configuration.api_key["apiToken"] = api_key
         self.api_client = aio.ApiClient(configuration)
         self.players = aio.PlayersApi(self.api_client)
-        self.style = aio.StyleApi(self.api_client)
+        self.clubs = aio.ClubsApi(self.api_client)
         self.competitions = aio.CompetitionsApi(self.api_client)
+        self.style = aio.StyleApi(self.api_client)
+        self.behaviour = aio.BehaviourApi(self.api_client)
+        self.physical = aio.PhysicalApi(self.api_client)
+        self.similarity = aio.SimilarityApi(self.api_client)
+        self.profiles = aio.ProfilesApi(self.api_client)
         self.health = aio.HealthApi(self.api_client)
 
     async def close(self) -> None:
